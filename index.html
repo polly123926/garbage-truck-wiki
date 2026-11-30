@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>垃圾車為什麼放音樂？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Figtree:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, curious classroom explainer — one question per slide
+   IDEA: an evening garbage-collection route; each slide is a stop the yellow truck makes
+   PICTURE: SVG yellow compactor truck with music notes, simple route/bars diagrams
+   COLOUR and TYPE: night street navy #14213d, truck yellow #ffc300, recycle green #1f9d55, kitchen-waste orange #e76f24; Noto Sans TC 900 + Figtree numerals
+   LAYOUT: horizontal scroll-snap deck of 16:9 cards; footer names the Wiki pages each slide uses */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#0f1830);--ink:light-dark(#14213d,#eef1f7);--mute:light-dark(#5a6275,#9ea8bd);--line:light-dark(#ece5cf,#253255);--panel:light-dark(#fff4cc,#18244a);--y:#ffc300;--g:#1f9d55;--o:#e76f24;--n:#14213d;--page:light-dark(#efe8d2,#0a1124)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font:17px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
+.deck{display:flex;height:calc(100% - 56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;padding:clamp(8px,2vw,26px)}
+.card{width:min(100%,calc((100vh - 100px)*16/9));aspect-ratio:16/9;background:var(--bg);border-radius:18px;box-shadow:0 2px 24px #0002;padding:clamp(16px,3vw,48px);display:flex;flex-direction:column;position:relative;overflow:hidden;font-size:clamp(12px,1.4vw,19px)}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(90deg,var(--y) 0 40px,transparent 40px 60px)}
+h1{font-size:clamp(28px,4.4vw,60px);line-height:1.08;margin:0 0 .3em;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(19px,2.6vw,36px);line-height:1.18;margin:0 0 .5em;font-weight:900;text-wrap:balance}
+p{margin:.3em 0}ul,ol{margin:.2em 0;padding-left:1.2em}li{margin:.3em 0}
+.body{flex:1;display:grid;gap:clamp(10px,1.8vw,26px);align-content:center}
+.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+.foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.72em;color:var(--mute);border-top:1px solid var(--line);padding-top:.5em;margin:.5em 0 .4em}
+.foot b{color:var(--ink);font-weight:700}
+.s{display:inline-block;background:var(--n);color:#fff;border-radius:5px;padding:0 5px;font:700 .75em Figtree,sans-serif;vertical-align:.12em;margin-left:2px}
+:root[data-theme=dark] .s{background:#3a4f86}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .s{background:#3a4f86}}
+.box{background:var(--panel);border-radius:12px;padding:.75em 1em}
+.box h3{margin:0 0 .25em;font-size:1.05em}
+.num{font:800 clamp(26px,3.8vw,56px)/1 Figtree,sans-serif}
+.tag{display:inline-block;border-radius:99px;padding:.05em .7em;font-weight:700;font-size:.85em;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:.9em}
+th,td{border-bottom:1px solid var(--line);padding:.35em .55em;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.r{text-align:right;white-space:nowrap;font-family:Figtree,sans-serif;font-weight:800}
+td.w,th.w{white-space:nowrap}
+svg text{font-family:"Noto Sans TC",sans-serif;fill:var(--ink)}
+.q{border-left:5px solid var(--y);padding:.4em .9em;background:var(--panel);border-radius:0 10px 10px 0}
+.bars{display:grid;gap:.5em}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:.6em}
+.bar i{display:block;height:1.7em;border-radius:6px;background:var(--y);position:relative}
+.bar i span{position:absolute;left:.5em;top:50%;transform:translateY(-50%);font:800 .95em Figtree,sans-serif;color:var(--n);white-space:nowrap}
+.quiz button{display:inline-block;text-align:left;font:500 .88em "Noto Sans TC",sans-serif;min-height:34px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:.2em .65em;margin:.2em .3em 0 0;cursor:pointer}
+.quiz button.ok{background:#d8f3e2;border-color:var(--g);color:#0d3b20}
+.quiz button.no{background:#fde2d2;border-color:var(--o);color:#5a2205}
+.quiz .fb{min-height:1.3em;font-size:.82em;color:var(--mute);line-height:1.4}
+.quiz{align-self:start}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;height:56px}
+.nav button{min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Figtree,sans-serif;padding:0 14px;cursor:pointer}
+.nav button:focus-visible,.quiz button:focus-visible{outline:3px solid var(--y)}
+.nav span{font:700 14px Figtree;color:var(--mute);min-width:60px;text-align:center}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.note{animation:bob 2.4s ease-in-out infinite}.note:nth-of-type(2){animation-delay:.6s}.note:nth-of-type(3){animation-delay:1.2s}
+@media(prefers-reduced-motion:reduce){.note{animation:none}}
+@media(max-width:700px){.card{aspect-ratio:auto;height:100%;overflow:auto}.two,.three{grid-template-columns:1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="truck">
+  <rect x="0" y="30" width="190" height="95" rx="12" fill="#ffc300"/>
+  <rect x="0" y="30" width="190" height="16" rx="8" fill="#e6ad00"/>
+  <path d="M190 55 h55 l35 40 v30 h-90z" fill="#ffc300"/>
+  <path d="M200 63 h40 l24 28 h-64z" fill="#bfe3ff"/>
+  <rect x="10" y="60" width="170" height="8" rx="4" fill="#14213d" opacity=".25"/>
+  <rect x="10" y="80" width="170" height="8" rx="4" fill="#14213d" opacity=".25"/>
+  <circle cx="55" cy="128" r="22" fill="#14213d"/><circle cx="55" cy="128" r="9" fill="#9aa"/>
+  <circle cx="225" cy="128" r="22" fill="#14213d"/><circle cx="225" cy="128" r="9" fill="#9aa"/>
+  <rect x="150" y="15" width="22" height="18" rx="4" fill="#14213d"/>
+</g>
+<path id="noteg" d="M0 0 v-30 l18 -6 v30" stroke="#14213d" stroke-width="4" fill="none"/>
+</defs></svg>
+
+<div class="deck" id="deck">
+
+<section data-wiki="index"><div class="card">
+  <div class="body two">
+    <div>
+      <p style="color:var(--o);font-weight:700">生成式 AI 第十週作業｜教學簡報</p>
+      <h1>垃圾車為什麼放音樂？</h1>
+      <p>從「垃圾島」、垃圾大戰，到全世界少見的「垃圾不落地」——每天晚上那首〈給愛麗絲〉背後的故事。</p>
+      <p style="color:var(--mute);margin-top:.8em;font-size:.9em">內容全部來自我的 LLM Wiki（7 篇資料）。每張投影片下方都標出用到的 Wiki 頁，句尾的 <span class="s">S1</span>～<span class="s">S7</span> 是資料出處。<br><a href="wiki.html">→ 打開完整 Wiki</a></p>
+    </div>
+    <svg viewBox="0 0 330 240" role="img" aria-label="播放音樂的黃色垃圾車">
+      <rect x="0" y="205" width="330" height="8" rx="4" fill="var(--line)"/>
+      <use href="#truck" x="25" y="55"/>
+      <g class="note"><use href="#noteg" x="230" y="60"/><circle cx="230" cy="60" r="7" fill="#14213d"/></g>
+      <g class="note"><use href="#noteg" x="270" y="35"/><circle cx="270" cy="35" r="7" fill="#14213d"/></g>
+      <g class="note"><use href="#noteg" x="300" y="70"/><circle cx="300" cy="70" r="7" fill="#14213d"/></g>
+    </svg>
+  </div>
+  <div class="foot"><b>Wiki：</b>Index（目錄）</div>
+</div></section>
+
+<section data-wiki="discussion"><div class="card">
+  <h2>今天要回答的 5 個問題</h2>
+  <div class="body">
+    <div class="three">
+      <div class="box"><h3>Q1 以前有多慘？</h3>台灣的垃圾問題曾經嚴重到什麼程度？</div>
+      <div class="box"><h3>Q2 怎麼解決？</h3>「垃圾不落地」和「隨袋徵收」是什麼？</div>
+      <div class="box"><h3>Q3 有用嗎？</h3>成效數字怎麼看才不會被騙？</div>
+      <div class="box"><h3>Q4 為什麼是這兩首？</h3>〈給愛麗絲〉和〈少女的祈禱〉怎麼來的？</div>
+      <div class="box"><h3>Q5 生活變怎樣？</h3>倒垃圾怎麼變成社交活動？現在還有什麼問題？</div>
+      <div class="box" style="background:none;border:2px dashed var(--line)"><h3>最後</h3>3 題小測驗</div>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>討論紀錄（生成前）</div>
+</div></section>
+
+<section data-wiki="garbage-war"><div class="card">
+  <h2>Q1｜台灣曾經是「垃圾島」</h2>
+  <div class="body two">
+    <div>
+      <ul>
+        <li>1980 年代經濟起飛、大家買得更多，垃圾量暴增。<span class="s">S5</span></li>
+        <li>當時沒有處理方案，處理速度追不上產生速度，<b>街上堆滿垃圾</b>，叫做「垃圾大戰」。<span class="s">S5</span></li>
+        <li>幾乎沒有回收、掩埋場爆滿，民眾因為空氣和土壤污染上街抗議。<span class="s">S3</span></li>
+      </ul>
+      <p class="q">台灣曾被稱為「垃圾島」。<span class="s">S1</span></p>
+    </div>
+    <svg viewBox="0 0 320 220" role="img" aria-label="堆滿垃圾袋的街道">
+      <rect x="0" y="190" width="320" height="10" fill="var(--line)"/>
+      <g fill="#5a6275"><ellipse cx="70" cy="170" rx="50" ry="24"/><ellipse cx="140" cy="165" rx="55" ry="30"/><ellipse cx="220" cy="172" rx="48" ry="22"/><ellipse cx="110" cy="135" rx="40" ry="22"/><ellipse cx="180" cy="128" rx="38" ry="22"/><ellipse cx="148" cy="100" rx="30" ry="18"/></g>
+      <g fill="#7b8399"><ellipse cx="80" cy="160" rx="12" ry="6"/><ellipse cx="150" cy="150" rx="14" ry="6"/><ellipse cx="190" cy="118" rx="10" ry="5"/></g>
+      <text x="160" y="40" text-anchor="middle" font-size="22" font-weight="900">1980 年代</text>
+      <text x="160" y="66" text-anchor="middle" font-size="15" fill="var(--mute)">垃圾處理追不上垃圾產生</text>
+    </svg>
+  </div>
+  <div class="foot"><b>Wiki：</b>垃圾大戰與「垃圾島」 · 出處 S1、S3、S5</div>
+</div></section>
+
+<section data-wiki="incineration"><div class="card">
+  <h2>Q2｜第一步：從「埋起來」改成「燒掉」</h2>
+  <div class="body two">
+    <div class="bars">
+      <div class="box"><h3>以前：掩埋為主 <span class="s">S5</span></h3>經濟起飛時期掩埋場爆滿。<span class="s">S3</span></div>
+      <div class="box"><h3>之後：焚化為主、掩埋為輔 <span class="s">S5</span></h3>1992 年，台北內湖廠成為第一座焚化爐。<span class="s">S5</span></div>
+    </div>
+    <div style="text-align:center">
+      <div class="num" style="color:var(--o)">26 座</div>
+      <p>全台焚化廠數量，大多集中在西部 <span class="s">S5</span></p>
+      <p class="q" style="text-align:left">但只靠燒還不夠：垃圾量本身也要變少。這就要靠下面兩個制度。</p>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>從掩埋到焚化 · 出處 S3、S5</div>
+</div></section>
+
+<section data-wiki="no-litter-policy"><div class="card">
+  <h2>Q2｜垃圾不落地：垃圾親手交給車，不放路邊</h2>
+  <div class="body">
+    <svg viewBox="0 0 900 230" role="img" aria-label="垃圾不落地的三種丟法">
+      <g transform="translate(0,20) scale(.75)"><use href="#truck"/></g>
+      <text x="105" y="160" text-anchor="middle" font-size="20" font-weight="900">黃色壓縮車</text>
+      <text x="105" y="186" text-anchor="middle" font-size="16" fill="var(--mute)">一般垃圾</text>
+      <g transform="translate(355,40)"><path d="M10 20 h80 l-8 95 h-64z" fill="#e76f24"/><rect x="0" y="8" width="100" height="16" rx="6" fill="#b9541a"/></g>
+      <text x="405" y="190" text-anchor="middle" font-size="20" font-weight="900">廚餘桶</text>
+      <text x="405" y="215" text-anchor="middle" font-size="16" fill="var(--mute)">剩菜、果皮</text>
+      <g transform="translate(600,20) scale(.75)"><rect x="0" y="30" width="190" height="95" rx="12" fill="#1f9d55"/><path d="M190 55 h55 l35 40 v30 h-90z" fill="#1f9d55"/><path d="M200 63 h40 l24 28 h-64z" fill="#bfe3ff"/><circle cx="55" cy="128" r="22" fill="#14213d"/><circle cx="225" cy="128" r="22" fill="#14213d"/><path d="M80 60 l20 -12 l20 12 m-20 -12 v40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+      <text x="705" y="160" text-anchor="middle" font-size="20" font-weight="900">資源回收車</text>
+      <text x="705" y="186" text-anchor="middle" font-size="16" fill="var(--mute)">瓶罐、紙類…</text>
+    </svg>
+    <div class="three">
+      <p>民眾在家先分類，聽到音樂出門，<b>親手</b>交給垃圾車。<span class="s">S3</span></p>
+      <p>垃圾車每週 5 天、風雨無阻。<span class="s">S1</span></p>
+      <p>國外多半把垃圾集中在指定地點，台灣這種做法對外國人很特別。<span class="s">S2</span></p>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>垃圾不落地 · 出處 S1、S2、S3、S5</div>
+</div></section>
+
+<section data-wiki="per-bag-fee"><div class="card">
+  <h2>Q2｜隨袋徵收：丟多少垃圾，就付多少錢</h2>
+  <div class="body two">
+    <div>
+      <ul>
+        <li>一般垃圾要裝在政府核發、要付錢買的專用袋（台北是藍色袋）。<span class="s">S3</span></li>
+        <li>目的：鼓勵垃圾減量、增加回收。<span class="s">S3</span></li>
+        <li>台北市從 2000 年（民國 89 年）開始實施。<span class="s">S4</span></li>
+        <li>桃園 2026 年起先在機關、學校、市場實施，第一個月減量約 29.85%。<span class="s">S6</span></li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-weight:700;margin-bottom:.6em">台北市每天垃圾量 <span class="s">S4</span></p>
+      <div class="bars">
+        <div class="bar"><span>實施前</span><i style="width:100%"><span>2931 公噸</span></i></div>
+        <div class="bar"><span>2012 年</span><i style="width:33.7%"><span>989 公噸</span></i></div>
+        <div class="bar"><span>近年</span><i style="width:34.1%"><span>約 1000 公噸</span></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>垃圾費隨袋徵收 · 出處 S2、S3、S4、S6</div>
+</div></section>
+
+<section data-wiki="recycling-results,synthesis-numbers"><div class="card">
+  <h2>Q3｜成效很好，但數字要看清楚</h2>
+  <div class="body two">
+    <table>
+      <tr><th>數字</th><th class="w">範圍</th><th>算的是什麼</th></tr>
+      <tr><td class="r">787.5 萬公噸 → 323.6 萬公噸</td><td class="w">全台</td><td>2000→2015 垃圾量 <span class="s">S5</span></td></tr>
+      <tr><td class="r">減少 6 成</td><td class="w">台北</td><td>每天垃圾量 <span class="s">S4</span></td></tr>
+      <tr><td class="r">減少 65%</td><td class="w">台北</td><td>家戶垃圾（市長演講）<span class="s">S6</span></td></tr>
+      <tr><td class="r">2% → 66%</td><td class="w">台北</td><td>回收占總垃圾量 <span class="s">S6</span></td></tr>
+      <tr><td class="r">55%</td><td class="w">台灣</td><td>資源回收比例，未註明年份 <span class="s">S2</span></td></tr>
+    </table>
+    <div>
+      <p class="q">「6 成」和「65%」不衝突，「55%」和「66%」也不能直接比，因為範圍、年份、分母都不一樣。</p>
+      <p style="margin-top:.8em"><b>看到成效數字，先問三件事：</b></p>
+      <ol><li>講的是<b>哪裡</b>？</li><li>是<b>哪一年</b>？</li><li><b>分母</b>是什麼？</li></ol>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>成效數字、綜合：成效數字怎麼看 · 出處 S2、S4、S5、S6</div>
+</div></section>
+
+<section data-wiki="synthesis-music-origin"><div class="card">
+  <h2>Q4｜為什麼是這兩首？答案：沒有人確定</h2>
+  <div class="body">
+    <table>
+      <tr><th>資料</th><th>〈給愛麗絲〉（貝多芬）</th><th>〈少女的祈禱〉（巴達捷芙絲卡）</th></tr>
+      <tr><td><b>國發會</b> <span class="s">S1</span></td><td>德國垃圾車原本就附帶</td><td>衛生署長許子秋聽女兒彈奏而採用</td></tr>
+      <tr><td><b>商業周刊</b> <span class="s">S2</span></td><td>許子秋聽女兒練琴而採用（或杜聰明的點子）</td><td>向德國買 21 輛垃圾車時原本就附帶</td></tr>
+      <tr><td><b>法新社</b> <span class="s">S3</span></td><td>德國垃圾車內建</td><td>官員也不清楚</td></tr>
+    </table>
+    <div class="two">
+      <p class="q">共同點：都跟<b>德國進口的垃圾車</b>和<b>某位官員的喜好</b>有關。但「哪首對哪個故事」，S1 和 S2 剛好相反。</p>
+      <p>所以教學時要說「有不同說法」，不要挑一個講成事實。這也是做 Wiki 時「不選邊、寫進綜合頁」的原因。</p>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>綜合：音樂由來的三種說法 · 出處 S1、S2、S3</div>
+</div></section>
+
+<section data-wiki="truck-music"><div class="card">
+  <h2>Q4｜音樂的功能：讓人「聽到就想倒垃圾」</h2>
+  <div class="body two">
+    <div>
+      <ul>
+        <li>台北市環保局官員說，從 1960 年代起，播音樂的垃圾車幾乎天天出現。<span class="s">S3</span></li>
+        <li>對很多人已經變成像巴夫洛夫的狗一樣的制約反應。<span class="s">S1</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>彩蛋：回收車也有主題曲</h3>
+      <p>屏東潮州的回收車播台語歌〈酒矸倘賣無〉，選它是為了親切感。<span class="s">S7</span></p>
+      <p>早期回收車沒放音樂，很多人錯過；報導說 2003 年環保署定案，並讓各縣市自己決定要不要用。<span class="s">S7</span></p>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>垃圾車與回收車的音樂 · 出處 S1、S3、S7</div>
+</div></section>
+
+<section data-wiki="daily-life"><div class="card">
+  <h2>Q5｜倒垃圾變成每天的社交時間</h2>
+  <div class="body">
+    <p class="q">音樂響起後的 20 分鐘，街頭變成鄰居聚會、聊天的地方（紐約時報的觀察）。<span class="s">S1</span></p>
+    <div class="two">
+      <div class="box" style="border-left:6px solid var(--g)"><h3>78 歲長者：很方便</h3>聽到音樂就知道該出門，還能跟老鄰居聊天、當作運動。<span class="s">S3</span></div>
+      <div class="box" style="border-left:6px solid var(--o)"><h3>31 歲上班族：很不方便</h3>垃圾車固定時間來，不在家或在忙就丟不到。<span class="s">S3</span></div>
+    </div>
+    <p>平常上下班時間錯開、碰不到面的鄰居，倒垃圾時也能說上幾句。<span class="s">S2</span> 官員說，一開始大家覺得麻煩，看到街道變乾淨就認同了。<span class="s">S3</span></p>
+  </div>
+  <div class="foot"><b>Wiki：</b>倒垃圾的日常與社交 · 出處 S1、S2、S3</div>
+</div></section>
+
+<section data-wiki="garbage-war,incineration"><div class="card">
+  <h2>Q5｜故事還沒結束：第二次垃圾大戰</h2>
+  <div class="body two">
+    <div>
+      <p><b>2015 年，中部縣市垃圾又堆起來了</b> <span class="s">S5</span></p>
+      <ol>
+        <li>事業廢棄物轉到中部處理，排擠家庭垃圾</li>
+        <li>禽流感疫情和大型活動讓垃圾變多</li>
+        <li>焚化廠老舊，需要歲修或意外停爐</li>
+      </ol>
+    </div>
+    <div style="text-align:center">
+      <div class="num" style="color:var(--o)">19 / 24 座</div>
+      <p>運作中的焚化廠，已經用超過 15 年（設計壽命約 25 年）<span class="s">S5</span></p>
+      <p class="q" style="text-align:left">垃圾車的音樂還會繼續響，但後端的焚化廠正在變老。</p>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>垃圾大戰與「垃圾島」、從掩埋到焚化 · 出處 S5</div>
+</div></section>
+
+<section data-wiki="index,synthesis-music-origin,per-bag-fee,synthesis-numbers"><div class="card">
+  <h2>小測驗＋重點回顧</h2>
+  <div class="body two">
+    <div class="quiz" id="quiz"></div>
+    <div class="box">
+      <h3>一句話回顧</h3>
+      <ul style="font-size:.92em">
+        <li>1980 年代垃圾大戰 → 掩埋改焚化</li>
+        <li>垃圾不落地＋隨袋徵收 → 垃圾變少、回收變多</li>
+        <li>數字要問：哪裡、哪一年、分母</li>
+        <li>音樂由來：說法互相矛盾，沒有定論</li>
+      </ul>
+      <p style="font-size:.78em;color:var(--mute);margin-top:.6em">資料：S1 國發會雙語專區｜S2 商業周刊｜S3 法新社（中央社轉載）｜S4 公視新聞｜S5 關鍵評論網｜S6 工商時報｜S7 民視新聞<br><a href="wiki.html">完整 Wiki 與每篇資料連結</a></p>
+    </div>
+  </div>
+  <div class="foot"><b>Wiki：</b>Index、音樂由來、隨袋徵收、成效數字</div>
+</div></section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="上一張">←</button><span id="pos">1 / 12</span><button id="next" aria-label="下一張">→</button></div>
+<script>{
+const Q=[
+ {q:'垃圾車音樂的由來，哪個說法最正確？',o:['一定是許子秋的女兒彈的','一定是德國垃圾車附帶的','各資料說法互相矛盾，沒有定論'],a:2,e:'國發會、商業周刊、法新社的說法互相矛盾（Wiki：音樂由來）'},
+ {q:'「隨袋徵收」是什麼意思？',o:['一般垃圾要裝付費專用袋，丟越多付越多','回收物要另外付費','垃圾車每天收一次'],a:0,e:'專用袋需付費購買，目的是減量與增加回收（Wiki：隨袋徵收）'},
+ {q:'「台北減少 6 成」和「台北減少 65%」為什麼不衝突？',o:['其中一個是錯的','時間點和計算對象不同','四捨五入的差別'],a:1,e:'一個是每天垃圾量，一個是家戶垃圾（Wiki：成效數字怎麼看）'}
+];
+const box=document.getElementById('quiz');
+box.innerHTML=Q.map((x,i)=>`<p style="margin:.35em 0 0;font-weight:700">${i+1}. ${x.q}</p>`+x.o.map((o,j)=>`<button data-i="${i}" data-j="${j}">${o}</button>`).join('')+`<div class="fb" id="fb${i}"></div>`).join('');
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;
+ box.querySelectorAll(`button[data-i="${i}"]`).forEach(x=>x.classList.remove('ok','no'));
+ b.classList.add(j===Q[i].a?'ok':'no');document.getElementById('fb'+i).textContent=(j===Q[i].a?'答對！':'再想想。')+Q[i].e});
+const deck=document.getElementById('deck'),secs=[...deck.children],pos=document.getElementById('pos');
+const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
+const go=i=>{i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})};
+const upd=()=>{pos.textContent=(cur()+1)+' / '+secs.length};
+document.getElementById('prev').onclick=()=>go(cur()-1);
+document.getElementById('next').onclick=()=>go(cur()+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur()-1)}});
+deck.addEventListener('scroll',upd,{passive:true});upd();
+}</script>
+</body></html>
